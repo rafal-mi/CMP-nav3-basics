@@ -34,7 +34,9 @@ fun NavigationRoot(
         backStack = backStack,
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator()
+            rememberViewModelStoreNavEntryDecorator {
+                true
+            }
         ),
         entryProvider = { key ->
             when(key) {
