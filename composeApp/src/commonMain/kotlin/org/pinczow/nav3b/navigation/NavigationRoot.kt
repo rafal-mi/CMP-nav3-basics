@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
@@ -38,25 +39,18 @@ fun NavigationRoot(
                 true
             }
         ),
-        entryProvider = { key ->
-            when(key) {
-                is Route.TodoList -> {
-                    NavEntry(key) {
-                        TodoListScreen(
-                            onTodoClick = {
-                                backStack.add(Route.TodoDetail(it))
-                            }
-                        )
+        entryProvider = entryProvider {
+            entry<Route.TodoList> {
+                TodoListScreen(
+                    onTodoClick = {
+                        backStack.add(Route.TodoDetail(it))
                     }
-                }
-                is Route.TodoDetail -> {
-                    NavEntry(key) {
-                        TodoDetailScreen(
-                            todo = key.todo
-                        )
-                    }
-                }
-                else -> error("Unknown NavKey: $key")
+                )
+            }
+            entry<Route.TodoDetail> {
+                TodoDetailScreen(
+                    todo = it.todo
+                )
             }
         }
     )
