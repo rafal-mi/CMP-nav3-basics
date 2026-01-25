@@ -14,43 +14,44 @@ import org.pinczow.nav3b.screens.TodoDetailScreen
 import org.pinczow.nav3b.screens.TodoListScreen
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
+import org.pinczow.nav3b.auth.AuthNavigation
+import org.pinczow.nav3b.screens.TodoNavigation
 
 @Composable
 fun NavigationRoot(
     modifier: Modifier = Modifier
 ) {
-    val backStack = rememberNavBackStack(
+    val rootBackStack = rememberNavBackStack(
         configuration = SavedStateConfiguration {
             serializersModule = SerializersModule {
                 polymorphic(NavKey::class) {
-                    subclass(Route.TodoList::class, Route.TodoList.serializer())
-                    subclass(Route.TodoDetail::class, Route.TodoDetail.serializer())
+                    subclass(Route.Auth::class, Route.Auth.serializer())
+                    subclass(Route.Todo::class, Route.Todo.serializer())
                 }
             }
         },
-        Route.TodoList
+        Route.Auth
     )
     NavDisplay(
         modifier = modifier,
-        backStack = backStack,
+        backStack = rootBackStack,
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator {
-                true
-            }
+            rememberViewModelStoreNavEntryDecorator()
         ),
         entryProvider = entryProvider {
-            entry<Route.TodoList> {
-                TodoListScreen(
-                    onTodoClick = {
-                        backStack.add(Route.TodoDetail(it))
+            entry<Route.Auth> {
+                AuthNavigation(
+                    onLogin = {
+                        // Leave the possibility to back nav to the login feature: comment out
+                        rootBackStack.remove(Route.Auth)
+
+                        rootBackStack.add(Route.Todo)
                     }
                 )
             }
-            entry<Route.TodoDetail> {
-                TodoDetailScreen(
-                    todo = it.todo
-                )
+            entry<Route.Todo> {
+                TodoNavigation()
             }
         }
     )
