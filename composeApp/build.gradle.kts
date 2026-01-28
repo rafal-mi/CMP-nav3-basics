@@ -60,6 +60,8 @@ kotlin {
             implementation(libs.jetbrains.navigation3.ui)
             implementation(libs.jetbrains.lifecycle.viewmodel.nav3)
             implementation(libs.jetbrains.lifecycle.viewmodel)
+            implementation(libs.material3.adaptive)
+            implementation(libs.material3.adaptive.layout)
             implementation(libs.kotlinx.serialization.json)
 
         }

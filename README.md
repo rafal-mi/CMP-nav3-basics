@@ -1,3 +1,11 @@
+# Navigation 3 ToDo App
+
+Based on [YT playlist](https://www.youtube.com/watch?v=G_e9XL5tI6U)
+
+My working playist of these is [Playlist](https://www.youtube.com/playlist?list=PLIYgyv5y6JQC0Vti3NdkuMAPIhyk0JnR_)
+
+---
+
 This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM).
 
 * [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
