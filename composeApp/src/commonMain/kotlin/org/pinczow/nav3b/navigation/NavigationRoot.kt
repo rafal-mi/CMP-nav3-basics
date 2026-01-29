@@ -23,6 +23,8 @@ import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 import org.pinczow.nav3b.scenes.ListDetailScene
 import org.pinczow.nav3b.scenes.rememberListDetailSceneStrategy
+import org.pinczow.nav3b.screens.ChangeSettingScreen
+import org.pinczow.nav3b.screens.SettingsScreen
 
 @Composable
 fun NavigationRoot(
@@ -35,6 +37,7 @@ fun NavigationRoot(
     val navigator = remember {
         Navigator(navigationState)
     }
+    val resultStore = rememberResultStore()
     Scaffold(
         modifier = modifier,
         bottomBar = {
@@ -73,20 +76,27 @@ fun NavigationRoot(
                         )
                     }
                     entry<Route.TodoDetail>(
-                        metadata = ListDetailScene.detailPane()
+                            metadata = ListDetailScene.detailPane()
                     ) {
                         TodoDetailScreen(
                             todo = it.todo
                         )
                     }
                     entry<Route.Settings> {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("Settings")
-                        }
+                        SettingsScreen(
+                            resultStore = resultStore,
+                            onChangeSettingClick = {
+                                navigator.navigate(Route.ChangeSetting)
+                            }
+                        )
+                    }
+                    entry<Route.ChangeSetting> {
+                        ChangeSettingScreen(
+                            resultStore = resultStore,
+                            onSave = {
+                                navigator.goBack()
+                            }
+                        )
                     }
                 }
             )
